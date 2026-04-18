@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Webpage</title>
+  <link href="./My First Webpage_files/css2" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #161616;
+      --bg3: #1e1e1e;
+      --accent: #e8c97a;
+      --accent2: #c47f4e;
+      --text: #f0ece3;
+      --text-muted: #888880;
+      --border: #2a2a2a;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #0d0d0d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover { color: var(--accent); }
+    nav ul li a:hover::after { width: 100%; }
+
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 80px);
+      color: var(--accent);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    h5 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    h6 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    p { margin-bottom: 16px; color: var(--text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--accent);
+      color: #0d0d0d;
+      font-weight: 700;
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 12px 18px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    tr:nth-child(even) td { background: var(--bg3); }
+    tr:hover td { background: #252525; transition: background 0.2s; }
+
+    .form-group { margin-bottom: 24px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,201,122,0.15);
+    }
+
+    select option { background: var(--bg3); }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #0d0d0d;
+      border: none;
+      padding: 14px 40px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 16px rgba(232,201,122,0.25);
+    }
+
+    .btn-submit:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,201,122,0.35);
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, var(--bg3), #252218);
+      border-left: 4px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+    }
+
+    #about-section { border-top: 3px solid var(--accent); }
+    #skills-section { border-top: 3px solid var(--accent2); }
+    #contact-section { border-top: 3px solid #7abacc; }
+
+    .display-demo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .d-block {
+      display: block;
+      background: #2a1f3d;
+      border: 1px solid #5b3fa0;
+      color: #c9a9f5;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .d-inline {
+      display: inline;
+      background: #1f2f3d;
+      border: 1px solid #3f7aa0;
+      color: #a9d0f5;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .d-inline-block {
+      display: inline-block;
+      background: #1f3d2a;
+      border: 1px solid #3fa065;
+      color: #a9f5c5;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 160px;
+      text-align: center;
+    }
+
+    ul.styled, ol.styled {
+      padding-left: 24px;
+      color: var(--text);
+    }
+
+    ul.styled li, ol.styled li { margin-bottom: 8px; font-size: 15px; }
+    ul.styled li::marker { color: var(--accent); }
+    ol.styled li::marker { color: var(--accent); font-weight: 700; }
+
+    .nested-list { padding-left: 20px; margin-top: 6px; }
+    .nested-list li::marker { color: var(--accent2); }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .skill-chip {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-chip:hover {
+      background: #252218;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .flex-center-demo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+      background: var(--bg3);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .flex-center-demo span {
+      background: var(--accent);
+      color: #0d0d0d;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(232,201,122,0.3); }
+      50% { box-shadow: 0 0 24px rgba(232,201,122,0.7); }
+    }
+
+    .glow-on-hover:hover { animation: pulse-glow 1.5s infinite; }
+
+    .spin-demo {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 12px 0;
+    }
+
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    footer p { color: var(--text-muted); font-size: 14px; margin-bottom: 4px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      header .inner { flex-direction: column; gap: 16px; }
+      nav ul { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      h1 { font-size: 36px; }
+      .card { padding: 24px; }
+      table { font-size: 13px; }
+      th, td { padding: 10px 12px; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 24px; }
+      .btn-submit { width: 100%; }
+      .radio-group, .checkbox-group { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="inner">
+      <div class="logo">My First Webpage</div>
+      <nav>
+        <ul>
+          <li><a href="http://127.0.0.1:5500/index.html#about-section">About</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#skills-section">Skills</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#contact-section">Contact</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#forms-section">Forms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+
+    <div class="hero">
+      <h1>Hello, World!</h1>
+      <h2>Welcome to My First Webpage</h2>
+      <h3>Built with HTML &amp; CSS</h3>
+      <h4>This page covers Sections A through H</h4>
+      <h5>Assignment 2 — HTML &amp; CSS Fundamentals</h5>
+      <h6>Submitted by a Web Development Student</h6>
+    </div>
+
+    <section class="card glow-on-hover" id="about-section">
+      <span class="section-badge">Section A + B + E</span>
+      <h2>About Me</h2>
+      <p>
+        Hello! I am a passionate web development student exploring the world of HTML and CSS.
+        I love building things from scratch and learning how the web works under the hood.
+        My goal is to become a full-stack developer and create meaningful digital experiences.
+      </p>
+      <p>
+        I enjoy <strong>problem solving</strong>, writing <em>creative code</em>,
+        and building pages that are <u>both beautiful and functional</u>.
+      </p>
+      <hr class="divider">
+      <p>
+        I study hard every day.<br>
+        Each line break helps me organise my thoughts clearly.
+      </p>
+      <div>
+        <img src="./My First Webpage_files/photo.jpg.jpg" alt="A portrait photo of the student" width="220" height="140" style="border-radius:8px; border:2px solid var(--accent);">
+      </div>
+      <p style="margin-top:16px;">
+        Visit my favourite resource:
+        <a href="https://developer.mozilla.org/" target="_blank" style="color:var(--accent); text-decoration:underline; font-weight:500;">
+          MDN Web Docs ↗
+        </a>
+      </p>
+    </section>
+
+    <section class="card" id="lists-section">
+      <span class="section-badge">Section B — Lists</span>
+      <h2>Lists</h2>
+
+      <h4>My Hobbies (Unordered List)</h4>
+      <ul class="styled">
+        <li>Coding &amp; Web Development</li>
+        <li>Reading Tech Blogs</li>
+        <li>Photography</li>
+        <li>Playing Chess</li>
+        <li>Hiking in Nature</li>
+      </ul>
+
+      <hr class="divider">
+
+      <h4>My Daily Routine (Ordered List)</h4>
+      <ol class="styled">
+        <li>Wake up at 6:30 AM</li>
+        <li>Morning exercise for 30 minutes</li>
+        <li>Breakfast and review notes</li>
+        <li>Attend classes / study sessions</li>
+        <li>Practice coding projects</li>
+        <li>Evening reading</li>
+        <li>Sleep by 10:30 PM</li>
+      </ol>
+
+      <hr class="divider">
+
+      <h4>Study Plan (Nested List)</h4>
+      <ul class="styled">
+        <li>Frontend Development
+          <ul class="nested-list styled">
+            <li>HTML Basics</li>
+            <li>CSS Styling</li>
+            <li>JavaScript Fundamentals</li>
+          </ul>
+        </li>
+        <li>Backend Development
+          <ul class="nested-list styled">
+            <li>Node.js</li>
+            <li>Databases (SQL &amp; NoSQL)</li>
+          </ul>
+        </li>
+        <li>Tools &amp; Workflow
+          <ul class="nested-list styled">
+            <li>Git &amp; GitHub</li>
+            <li>VS Code</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card" id="tables-section">
+      <span class="section-badge">Section C — Tables</span>
+      <h2>Tables</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Day</th>
+            <th colspan="2">Schedule &amp; Room (colspan=2)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">DBMS (rowspan=2)</td>
+            <td>Monday</td>
+            <td>9:00 AM – 11:00 AM</td>
+            <td>Room NF-7</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>11:00 AM – 12:00 PM</td>
+            <td>Room 24(P)</td>
+          </tr>
+          <tr>
+            <td>Computer Networks</td>
+            <td>Wednesday</td>
+            <td>01:00 PM – 04:00 PM</td>
+            <td>Room G10(P)</td>
+          </tr>
+          <tr>
+            <td>Back-end Development</td>
+            <td>Thursday</td>
+            <td>1:00 PM – 3:00 PM</td>
+            <td>Lab 29</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="forms-section">
+      <span class="section-badge">Section D — Forms</span>
+      <h2>Contact &amp; Feedback Form</h2>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password">
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="male"> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+            <label><input type="radio" name="gender" value="other"> Other</label>
+            <label><input type="radio" name="gender" value="prefer_not"> Prefer not to say</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hobbies</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="hobby" value="coding"> Coding</label>
+            <label><input type="checkbox" name="hobby" value="reading"> Reading</label>
+            <label><input type="checkbox" name="hobby" value="photography"> Photography</label>
+            <label><input type="checkbox" name="hobby" value="gaming"> Gaming</label>
+            <label><input type="checkbox" name="hobby" value="travel"> Travelling</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">— Select your country —</option>
+            <option value="in">India</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="ca">Canada</option>
+            <option value="au">Australia</option>
+            <option value="de">Germany</option>
+            <option value="fr">France</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="feedback">Feedback / Message</label>
+          <textarea id="feedback" name="feedback" placeholder="Write your feedback here…"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Form ✓</button>
+      </form>
+    </section>
+
+    <section class="card" id="skills-section">
+      <span class="section-badge">Section E + G + H — Skills</span>
+      <h2>My Skills</h2>
+      <p>Technologies and tools I've been learning:</p>
+
+      <div class="skills-grid">
+        <div class="skill-chip">🌐 HTML5</div>
+        <div class="skill-chip">🎨 CSS3</div>
+        <div class="skill-chip">⚡ JavaScript</div>
+        <div class="skill-chip">🐍 Python</div>
+        <div class="skill-chip">🗄️ SQL</div>
+        <div class="skill-chip">🔧 Git &amp; GitHub</div>
+        <div class="skill-chip">📱 Responsive Design</div>
+        <div class="skill-chip">🖌️ Figma</div>
+      </div>
+
+      <hr class="divider">
+
+      <h4>Flexbox — Centered Items</h4>
+      <div class="flex-center-demo">
+        <span>Left Item</span>
+        <span>Center Item</span>
+        <span>Right Item</span>
+      </div>
+
+      <hr class="divider">
+
+      <h4>CSS Display Property Demo</h4>
+      <div class="display-demo">
+        <div class="d-block">display: block</div>
+        <span class="d-inline">display: inline</span>
+        <div class="d-inline-block">display: inline-block</div>
+      </div>
+
+      <hr class="divider">
+
+      <h4>CSS Animation — @keyframes Spinner</h4>
+      <div class="spin-demo"></div>
+
+      <hr class="divider">
+
+      <h4>Custom Styled Box (class + id + border-radius + shadow)</h4>
+      <div class="highlight-box" id="special-box" style="width:280px; height:80px; display:flex; align-items:center;
+                  justify-content:center; font-weight:500;">
+        ✦ Styled with class + id selector
+      </div>
+    </section>
+
+    <section class="card" id="contact-section">
+      <span class="section-badge">Section E — Contact</span>
+      <h2>Contact</h2>
+      <p>Feel free to reach out via any of the following channels:</p>
+      <ul class="styled">
+        <li>📧 Email: <a href="khushi:choudharykhushi958@gmail.com" style="color:var(--accent);">choudharykhushi958@.com</a></li>
+        <li>🔗 LinkedIn: <a href="https://www.linkedin.com/in/khushi-rani" target="_blank" style="color:var(--accent);">www.linkedin.com/in/khushi-rani</a></li>
+        <li>🐙 GitHub: <a href="https://github.com/Khushi21-code" target="_blank" style="color:var(--accent);">github.com/Khushi21-code</a></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>© 2026 My First Webpage — HTML &amp; CSS Assignment 2</p>
+    <p>Built with ❤️ using pure HTML &amp; CSS</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.textContent = '✓ Submitted!';
+      btn.style.background = '#4caf79';
+      setTimeout(() => {
+        btn.textContent = 'Submit Form ✓';
+        btn.style.background = '';
+      }, 3000);
+    }
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+      
+</body></html>
